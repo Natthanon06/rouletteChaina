@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วงล้อตรุษจีน (Lucky Chinese New Year)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cny-bg-pattern"></div>
+    
+    <div id="fallingContainer"></div>
+
+    <div class="lantern-container">
+        <div class="lantern l-left">
+            <div class="lantern-rope"></div>
+            <div class="lantern-top-cap"></div>
+            <div class="lantern-body">
+                <div class="lantern-line"></div>
+                <div class="lantern-line"></div>
+                <div class="lantern-text">福</div>
+            </div>
+            <div class="lantern-bottom-cap"></div>
+            <div class="lantern-tassel-knot"></div>
+            <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern l-right">
+            <div class="lantern-rope"></div>
+            <div class="lantern-top-cap"></div>
+            <div class="lantern-body">
+                <div class="lantern-line"></div>
+                <div class="lantern-line"></div>
+                <div class="lantern-text">春</div>
+            </div>
+            <div class="lantern-bottom-cap"></div>
+            <div class="lantern-tassel-knot"></div>
+            <div class="lantern-tassel"></div>
+        </div>
+    </div>
+
+    <div class="top-section">
+        <h1 class="gold-title">🧧 วงล้อตรุษจีน นำโชค 🧧</h1>
+
+        <div class="wheel-container">
+            <div class="wheel-border-gold"></div>
+            <canvas id="wheelCanvas" width="550" height="550"></canvas>
+            <div id="pointer"></div>
+        </div>
+
+        <input type="tel" id="playerName" placeholder="🧧 กรอกเบอร์โทรก่อนหมุน" 
+               autocomplete="off" maxlength="10" 
+               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        
+        <button id="spinBtn" onclick="spinWheel()">หมุนรับอั่งเปา!</button>
+    </div>
+
+    <div class="bottom-section">
+        <div id="historyPanel" class="cny-box">
+            <h2 class="text-gold">📜 ทำเนียบผู้โชคดี</h2>
+            <div id="historyList"></div>
+            <div class="panel-buttons">
+                <button id="exportExcelBtn" onclick="exportToExcel()">📥 Excel</button>
+                <button id="clearHistoryBtn" onclick="clearHistory()">🗑️ ล้าง</button>
+            </div>
+        </div>
+
+        <div id="remainPanel" class="cny-box">
+            <h2 class="text-gold">📦 ของขวัญคงเหลือ</h2>
+            <div id="poolStatus">รายการของรางวัล</div>
+            <div id="remain"></div>
+        </div>
+    </div>
+
+    <div id="adminControls">
+        <span class="current-day-label">-- ADMIN CNY MODE -- <br> Mode: <span id="currentDayDisplay">Day 1</span></span>
+        <div class="admin-btn-group">
+            <button onclick="adminSetDay('day1')">Day 1 (275)</button>
+            <button onclick="adminSetDay('day2')">Day 2 (200)</button>
+            <button onclick="adminSetDay('day3')" class="special-btn">Day 3 (Unlimited)</button>
+        </div>
+    </div>
+
+    <div id="resultModal" class="modal">
+        <div class="modal-content cny-popup">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" class="cny-popup-title">🎉 รับโชคตรุษจีน! 🎉</h2>
+            
+            <p class="winner-text">ขอแสดงความยินดีกับคุณ <br> <span id="winnerNameDisplay"></span></p>
+            
+            <div class="prize-container">
+                <div class="sunburst-gold"></div> 
+                <img id="prizeImage" src="" alt="รูปของรางวัล" />
+            </div>
+            
+            <div class="prize-label-box">
+                <h1 id="prizeName"></h1>
+            </div>
+
+            <button class="modal-btn gold-btn" onclick="closeModal()">💰 รับรางวัลทันที 💰</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
